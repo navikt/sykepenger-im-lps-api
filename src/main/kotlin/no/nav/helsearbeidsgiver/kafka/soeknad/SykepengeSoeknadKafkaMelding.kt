@@ -105,6 +105,7 @@ data class SykepengeSoeknadKafkaMelding(
         FRILANSER,
         ARBEIDSTAKER,
         ARBEIDSLEDIG,
+        VERNEPLIKTIG,
         ANNET,
     }
 
