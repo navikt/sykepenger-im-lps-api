@@ -177,8 +177,8 @@ object TestData {
         {
             "loepenr": 1,
             "sykmeldingId": "b5f66f7a-d1a9-483c-a9d1-e4d45a7bba4d",
-            "mottattAvNav": "2020-03-14T23:00",
-            "sendtTilArbeidsgiver": "2020-03-15T23:00",
+            "mottattAvNav": "2020-03-15T00:00",
+            "sendtTilArbeidsgiver": "2020-03-16T00:00",
             "sykmeldt": {
                 "fnr": "%%%FNR%%%",
                 "navn": "Ola Nordmann"
@@ -213,7 +213,7 @@ object TestData {
                 },
                 "tiltakArbeidsplassen": "Fortsett som sist."
             },
-            "kontaktMedPasient": "2020-03-14T23:00",
+            "kontaktMedPasient": "2020-03-15T00:00",
             "behandler": {
                 "navn": "Frida Perma Frost",
                 "tlf": "1234678"
