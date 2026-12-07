@@ -32,8 +32,8 @@ import no.nav.helsearbeidsgiver.sykmelding.SykmeldingStatusKafkaEventDTO.Arbeids
 import no.nav.helsearbeidsgiver.sykmelding.model.Sykmelding
 import no.nav.helsearbeidsgiver.utils.DEFAULT_FNR
 import no.nav.helsearbeidsgiver.utils.DEFAULT_ORG
-import no.nav.helsearbeidsgiver.utils.TIGERSYS_ORGNR
 import no.nav.helsearbeidsgiver.utils.TestData.sykmeldingMock
+import no.nav.helsearbeidsgiver.utils.date.toLocalDateTimeOslo
 import no.nav.helsearbeidsgiver.utils.genererSykmeldingPdf
 import no.nav.helsearbeidsgiver.utils.gyldigSystembrukerAuthToken
 import no.nav.helsearbeidsgiver.utils.gyldigTokenxToken
@@ -446,8 +446,8 @@ fun SendSykmeldingAivenKafkaMessage.tilSykmeldingDTO(loepenr: Long = Random.next
         orgnr = event.arbeidsgiver.orgnummer,
         sendSykmeldingAivenKafkaMessage = this,
         sykmeldtNavn = "Ola Nordmann",
-        mottattAvNav = sykmelding.mottattTidspunkt.toLocalDateTime(),
-        sendtTilArbeidsgiver = sykmelding.mottattTidspunkt.toLocalDateTime().plusDays(1),
+        mottattAvNav = sykmelding.mottattTidspunkt.toLocalDateTimeOslo(),
+        sendtTilArbeidsgiver = sykmelding.mottattTidspunkt.toLocalDateTimeOslo().plusDays(1),
     )
 
 @Serializable

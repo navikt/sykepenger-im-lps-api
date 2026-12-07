@@ -20,6 +20,7 @@ import no.nav.helsearbeidsgiver.inntektsmelding.InntektsmeldingEntitet.skjema
 import no.nav.helsearbeidsgiver.inntektsmelding.InntektsmeldingEntitet.status
 import no.nav.helsearbeidsgiver.inntektsmelding.InntektsmeldingEntitet.typeInnsending
 import no.nav.helsearbeidsgiver.inntektsmelding.InntektsmeldingEntitet.versjon
+import no.nav.helsearbeidsgiver.utils.date.toLocalDateTimeOslo
 import no.nav.helsearbeidsgiver.utils.flereArbeidsforhold
 import no.nav.helsearbeidsgiver.utils.log.logger
 import no.nav.helsearbeidsgiver.utils.tilTidspunktEndOfDay
@@ -53,7 +54,7 @@ class InntektsmeldingRepository(
                 it[dokument] = im
                 it[orgnr] = im.avsender.orgnr.verdi
                 it[fnr] = im.sykmeldt.fnr.verdi
-                it[innsendt] = im.mottatt.toLocalDateTime()
+                it[innsendt] = im.mottatt.toLocalDateTimeOslo()
                 it[skjema] =
                     SkjemaInntektsmelding(
                         im.type.id,

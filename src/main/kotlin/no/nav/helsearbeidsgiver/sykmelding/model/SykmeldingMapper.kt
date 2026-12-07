@@ -14,6 +14,7 @@ import no.nav.helsearbeidsgiver.sykmelding.SendSykmeldingAivenKafkaMessage
 import no.nav.helsearbeidsgiver.sykmelding.SykmeldingDTO
 import no.nav.helsearbeidsgiver.sykmelding.SykmeldingStatusKafkaEventDTO.ShortNameDTO
 import no.nav.helsearbeidsgiver.sykmelding.SykmeldingStatusKafkaEventDTO.SporsmalOgSvarDTO
+import no.nav.helsearbeidsgiver.utils.date.toLocalDateTimeOslo
 import no.nav.helsearbeidsgiver.utils.json.fromJson
 import no.nav.helsearbeidsgiver.utils.json.serializer.LocalDateSerializer
 import no.nav.helsearbeidsgiver.utils.json.serializer.set
@@ -32,7 +33,7 @@ fun SykmeldingDTO.tilSykmelding(): Sykmelding {
         arbeidsgiver = sendSykmeldingAivenKafkaMessage.tilArbeidsgiver(),
         egenmeldingsdager = event.sporsmals.tilEgenmeldingsdager(),
         behandler = sykmelding.behandler?.tilBehandler(),
-        kontaktMedPasient = sykmelding.behandletTidspunkt.toLocalDateTime(),
+        kontaktMedPasient = sykmelding.behandletTidspunkt.toLocalDateTimeOslo(),
         sykmeldt = tilSykmeldt(),
         sykmeldingPerioder = sykmelding.sykmeldingsperioder.tilPerioderAG(),
         sykefravaerFom = sykmelding.syketilfelleStartDato,

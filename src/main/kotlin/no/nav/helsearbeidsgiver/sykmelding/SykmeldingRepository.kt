@@ -8,6 +8,7 @@ import no.nav.helsearbeidsgiver.sykmelding.SykmeldingEntitet.orgnr
 import no.nav.helsearbeidsgiver.sykmelding.SykmeldingEntitet.sendSykmeldingAivenKafkaMessage
 import no.nav.helsearbeidsgiver.sykmelding.SykmeldingEntitet.sykmeldingId
 import no.nav.helsearbeidsgiver.sykmelding.SykmeldingEntitet.sykmeldtNavn
+import no.nav.helsearbeidsgiver.utils.date.toLocalDateTimeOslo
 import no.nav.helsearbeidsgiver.utils.log.sikkerLogger
 import no.nav.helsearbeidsgiver.utils.tilTidspunktEndOfDay
 import no.nav.helsearbeidsgiver.utils.tilTidspunktStartOfDay
@@ -45,7 +46,7 @@ class SykmeldingRepository(
                     it[SykmeldingEntitet.orgnr] = orgnr
                     it[SykmeldingEntitet.sykmeldtNavn] = sykmeldtNavn
                     it[sendSykmeldingAivenKafkaMessage] = sykmelding
-                    it[mottattAvNav] = sykmelding.sykmelding.mottattTidspunkt.toLocalDateTime()
+                    it[mottattAvNav] = sykmelding.sykmelding.mottattTidspunkt.toLocalDateTimeOslo()
                     it[SykmeldingEntitet.opprettet] = opprettet
                 }
             }

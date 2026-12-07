@@ -26,6 +26,7 @@ import no.nav.helsearbeidsgiver.inntektsmelding.InntektsmeldingRequest
 import no.nav.helsearbeidsgiver.inntektsmelding.InntektsmeldingResponse
 import no.nav.helsearbeidsgiver.kafka.forespoersel.pri.ForespoerselDokument
 import no.nav.helsearbeidsgiver.kafka.forespoersel.pri.PriMessage
+import no.nav.helsearbeidsgiver.utils.date.toLocalDateTimeOslo
 import no.nav.helsearbeidsgiver.utils.test.date.november
 import no.nav.helsearbeidsgiver.utils.test.date.oktober
 import no.nav.helsearbeidsgiver.utils.test.date.september
@@ -203,7 +204,7 @@ fun mockInntektsmeldingResponse(im: Inntektsmelding = buildInntektsmelding()): I
         sykmeldtFnr = im.sykmeldt.fnr.verdi,
         aarsakInnsending = im.aarsakInnsending,
         typeInnsending = InnsendingType.from(im.type),
-        innsendtTid = im.mottatt.toLocalDateTime(),
+        innsendtTid = im.mottatt.toLocalDateTimeOslo(),
         versjon = 1,
         arbeidsgiver = InntektsmeldingArbeidsgiver(im.avsender.orgnr.verdi, im.avsender.tlf),
         avsender = Avsender(im.type.avsenderSystem.navn, im.type.avsenderSystem.versjon),

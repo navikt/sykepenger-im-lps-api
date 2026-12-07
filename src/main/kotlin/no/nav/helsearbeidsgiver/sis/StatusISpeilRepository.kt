@@ -1,6 +1,7 @@
 package no.nav.helsearbeidsgiver.sis
 
 import no.nav.helsearbeidsgiver.kafka.sis.Behandlingstatusmelding
+import no.nav.helsearbeidsgiver.utils.date.toLocalDateTimeOslo
 import no.nav.helsearbeidsgiver.utils.log.logger
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.jdbc.Database
@@ -27,7 +28,7 @@ class StatusISpeilRepository(
                     it[StatusISpeilEntitet.soeknadId] = soeknadId
                     it[vedtaksperiodeId] = behandlingstatusmelding.vedtaksperiodeId
                     it[behandlingId] = behandlingstatusmelding.behandlingId
-                    it[opprettet] = behandlingstatusmelding.tidspunkt.toLocalDateTime()
+                    it[opprettet] = behandlingstatusmelding.tidspunkt.toLocalDateTimeOslo()
                 }
             }
         }
