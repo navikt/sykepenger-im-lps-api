@@ -21,6 +21,7 @@ class SykmeldingTolker(
 
     override fun lesMelding(melding: String) {
         try {
+            sikkerLogger.info("Mottok sykmelding-melding: $melding")
             val sykmeldingMessage = jsonMapper.decodeFromString<SendSykmeldingAivenKafkaMessage>(melding)
             val sykmeldingId =
                 sykmeldingMessage.sykmelding.id.toUuidOrNull()
