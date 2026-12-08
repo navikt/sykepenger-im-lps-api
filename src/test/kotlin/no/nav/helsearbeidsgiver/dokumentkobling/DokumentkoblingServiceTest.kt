@@ -182,6 +182,7 @@ class DokumentkoblingServiceTest {
         val refusjonUtfallMedInntektsmelding =
             refusjonUtfallMock().copy(
                 sykmeldingId = sykmeldingId,
+                erRevurdering = true,
             )
 
         dokumentkoblingService.produserRefusjonKobling(refusjonUtfallMedInntektsmelding)
@@ -195,21 +196,33 @@ class DokumentkoblingServiceTest {
                     orgnr = refusjonUtfallMedInntektsmelding.orgnr,
                     fom = refusjonUtfallMedInntektsmelding.fom,
                     tom = refusjonUtfallMedInntektsmelding.tom,
+                    erRevurdering = true,
                 ),
             )
         }
     }
 
     @Test
-    fun `dokumentkoblingService kaller _IKKE_ dokumentkoblingProducer ved mottatt refusjonsutfall som mangler Inntektsmelding`() {
+    fun `dokumentkoblingService sender refusjonskobling også når inntektsmelding mangler`() {
+        every { mockDokumentkoblingProducer.send(any()) } just Runs
         val refusjonUtfall =
             refusjonUtfallMock().copy(
                 inntektsmeldingIder = emptyList(),
             )
         dokumentkoblingService.produserRefusjonKobling(refusjonUtfall)
 
-        verify(exactly = 0) {
-            mockDokumentkoblingProducer.send(any())
+        verifySequence {
+            mockDokumentkoblingProducer.send(
+                Refusjon(
+                    refusjonUtfallId = refusjonUtfall.refusjonUtfallId,
+                    sykmeldingId = refusjonUtfall.sykmeldingId,
+                    inntektsmeldingId = null,
+                    orgnr = refusjonUtfall.orgnr,
+                    fom = refusjonUtfall.fom,
+                    tom = refusjonUtfall.tom,
+                    erRevurdering = false,
+                ),
+            )
         }
     }
 

@@ -59,6 +59,6 @@ class UnleashFeatureToggles(
     fun skalEksponereRefusjonUtfallPdf(): Boolean =
         unleashClient.isEnabled(
             "eksponer-vedtak-pdf",
-            false,
+            true,
         )
 }

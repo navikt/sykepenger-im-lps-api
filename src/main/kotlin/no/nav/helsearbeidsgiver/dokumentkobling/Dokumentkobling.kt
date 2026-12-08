@@ -82,8 +82,9 @@ data class InntektsmeldingGodkjent(
 data class Refusjon(
     val refusjonUtfallId: UUID,
     val sykmeldingId: UUID,
-    val inntektsmeldingId: UUID,
+    val inntektsmeldingId: UUID? = null,
     val orgnr: Orgnr,
     val fom: LocalDate,
     val tom: LocalDate,
+    val erRevurdering: Boolean,
 ) : Dokumentkobling()
