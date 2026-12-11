@@ -11,6 +11,9 @@ import io.micrometer.prometheusmetrics.PrometheusMeterRegistry
 import no.nav.helsearbeidsgiver.auth.getConsumerOrgnr
 import no.nav.helsearbeidsgiver.auth.tokenValidationContext
 import no.nav.helsearbeidsgiver.config.MAX_ANTALL_I_RESPONS
+import org.slf4j.LoggerFactory
+
+private val logger = LoggerFactory.getLogger("Metrikk")
 
 val registry = PrometheusMeterRegistry(PrometheusConfig.DEFAULT)
 
@@ -24,6 +27,12 @@ private val dokumentHentetTeller =
     Counter
         .builder("lpsapi_dokument_hentet")
         .description("Teller antall dokumenter hentet, feks inntektsmelding, sykmelding, sykepengesoeknad, forespoersel")
+        .withRegistry(registry)
+
+private val dokumentBehandletTeller =
+    Counter
+        .builder("lpsapi_dokument_behandlet")
+        .description("Teller antall dokumenter behandlet fra Kafka, per dokumenttype")
         .withRegistry(registry)
 
 suspend fun RoutingContext.tellApiRequest() {
@@ -45,6 +54,12 @@ enum class MetrikkDokumentType(
     SYKMELDING("sykmelding"),
     SYKEPENGESOEKNAD("sykepengesoeknad"),
     FORESPOERSEL("forespoersel"),
+    REFUSJONSUTFALL("refusjonsutfall"),
+}
+
+fun tellDokumentBehandlet(dokumentType: MetrikkDokumentType) {
+    runCatching { dokumentBehandletTeller.withTags("dokumentType" to dokumentType.value).increment() }
+        .onFailure { logger.warn("Klarte ikke å telle behandlet dokument.", it) }
 }
 
 internal fun tellDokumenterHentet(
