@@ -2,6 +2,8 @@ package no.nav.helsearbeidsgiver.soeknad
 
 import no.nav.helsearbeidsgiver.dokumentkobling.DokumentkoblingService
 import no.nav.helsearbeidsgiver.kafka.soeknad.SykepengeSoeknadKafkaMelding
+import no.nav.helsearbeidsgiver.metrikk.MetrikkDokumentType
+import no.nav.helsearbeidsgiver.metrikk.tellDokumentBehandlet
 import no.nav.helsearbeidsgiver.pdl.PdlService
 import no.nav.helsearbeidsgiver.sykmelding.SykmeldingService
 import no.nav.helsearbeidsgiver.utils.kapitaliserSykmeldtNavn
@@ -88,6 +90,7 @@ class SoeknadService(
                         "videre til hag-dialog fordi den ikke skal sendes til arbeidsgiver.",
                 )
             }
+            tellDokumentBehandlet(MetrikkDokumentType.SYKEPENGESOEKNAD)
         } catch (e: IllegalArgumentException) {
             "Ignorerer sykepengesøknad med id ${soeknad.id} fordi søknaden mangler et påkrevd felt.".also {
                 logger.warn(it)

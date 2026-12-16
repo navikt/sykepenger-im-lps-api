@@ -5,6 +5,8 @@ import no.nav.helsearbeidsgiver.kafka.MeldingTolker
 import no.nav.helsearbeidsgiver.kafka.forespoersel.pri.BehovMessage
 import no.nav.helsearbeidsgiver.kafka.forespoersel.pri.NotisType
 import no.nav.helsearbeidsgiver.kafka.forespoersel.pri.PriMessage
+import no.nav.helsearbeidsgiver.metrikk.MetrikkDokumentType
+import no.nav.helsearbeidsgiver.metrikk.tellDokumentBehandlet
 import no.nav.helsearbeidsgiver.mottak.ExposedMottak
 import no.nav.helsearbeidsgiver.mottak.MottakRepository
 import no.nav.helsearbeidsgiver.utils.jsonMapper
@@ -56,6 +58,7 @@ class ForespoerselTolker(
                             throw e // sørg for at kafka-offset ikke commites dersom vi ikke lagrer i db
                         }
                     }
+                    tellDokumentBehandlet(MetrikkDokumentType.FORESPOERSEL)
                 } else {
                     logger.error("Ugyldige eller manglende verdier i ${NotisType.FORESPØRSEL_MOTTATT}!")
                     mottakRepository.opprett(ExposedMottak(melding = melding, gyldig = false))

@@ -3,6 +3,8 @@ package no.nav.helsearbeidsgiver.kafka.refusjon
 import kotlinx.serialization.SerializationException
 import no.nav.helsearbeidsgiver.dokumentkobling.DokumentkoblingService
 import no.nav.helsearbeidsgiver.kafka.MeldingTolker
+import no.nav.helsearbeidsgiver.metrikk.MetrikkDokumentType
+import no.nav.helsearbeidsgiver.metrikk.tellDokumentBehandlet
 import no.nav.helsearbeidsgiver.refusjon.RefusjonUtfall
 import no.nav.helsearbeidsgiver.refusjon.RefusjonUtfallRepository
 import no.nav.helsearbeidsgiver.utils.json.fromJson
@@ -52,5 +54,6 @@ class RefusjonUtfallTolker(
         }
 
         dokumentkoblingService.produserRefusjonKobling(refusjonUtfall)
+        tellDokumentBehandlet(MetrikkDokumentType.REFUSJONSUTFALL)
     }
 }

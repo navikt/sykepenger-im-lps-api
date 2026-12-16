@@ -2,6 +2,8 @@ package no.nav.helsearbeidsgiver.kafka.sykmelding
 
 import no.nav.helsearbeidsgiver.dokumentkobling.DokumentkoblingService
 import no.nav.helsearbeidsgiver.kafka.MeldingTolker
+import no.nav.helsearbeidsgiver.metrikk.MetrikkDokumentType
+import no.nav.helsearbeidsgiver.metrikk.tellDokumentBehandlet
 import no.nav.helsearbeidsgiver.pdl.FantIkkePersonException
 import no.nav.helsearbeidsgiver.pdl.PdlService
 import no.nav.helsearbeidsgiver.sykmelding.SendSykmeldingAivenKafkaMessage
@@ -34,6 +36,7 @@ class SykmeldingTolker(
                 sykmeldingMessage = sykmeldingMessage,
                 fullPerson = fullPerson,
             )
+            tellDokumentBehandlet(MetrikkDokumentType.SYKMELDING)
         } catch (e: FantIkkePersonException) {
             logger.error("Fant ikke person i PDL, ignorerer sykmelding!")
             sikkerLogger.error(

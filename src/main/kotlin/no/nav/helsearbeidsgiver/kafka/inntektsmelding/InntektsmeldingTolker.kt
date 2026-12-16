@@ -5,6 +5,8 @@ import no.nav.helsearbeidsgiver.domene.inntektsmelding.v1.Inntektsmelding
 import no.nav.helsearbeidsgiver.domene.inntektsmelding.v1.JournalfoertInntektsmelding
 import no.nav.helsearbeidsgiver.innsending.InnsendingStatus
 import no.nav.helsearbeidsgiver.kafka.MeldingTolker
+import no.nav.helsearbeidsgiver.metrikk.MetrikkDokumentType
+import no.nav.helsearbeidsgiver.metrikk.tellDokumentBehandlet
 import no.nav.helsearbeidsgiver.mottak.ExposedMottak
 import no.nav.helsearbeidsgiver.mottak.MottakRepository
 import no.nav.helsearbeidsgiver.utils.jsonMapper
@@ -44,6 +46,7 @@ class InntektsmeldingTolker(
                 throw e // sørg for at kafka-offset ikke commites dersom vi ikke lagrer i db
             }
         }
+        tellDokumentBehandlet(MetrikkDokumentType.INNTEKTSMELDING)
     }
 
     private fun innsendtFraNavPortal(type: Inntektsmelding.Type): Boolean =
