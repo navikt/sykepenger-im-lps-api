@@ -179,7 +179,7 @@ fun Route.soeknadTokenX(soeknadService: SoeknadService) {
                         pid = pid,
                     )
                 ) {
-                    call.respond(HttpStatusCode.Unauthorized, ErrorResponse(Feil.IKKE_TILGANG_TIL_RESSURS))
+                    call.respond(HttpStatusCode.Forbidden, ErrorResponse(Feil.IKKE_TILGANG_TIL_RESSURS))
                     return@get
                 }
 
