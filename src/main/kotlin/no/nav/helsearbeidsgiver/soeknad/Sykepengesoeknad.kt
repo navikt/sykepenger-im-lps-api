@@ -2,7 +2,6 @@
 
 package no.nav.helsearbeidsgiver.soeknad
 
-import io.ktor.openapi.JsonSchema
 import io.ktor.openapi.JsonSchema.Format
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.UseSerializers
