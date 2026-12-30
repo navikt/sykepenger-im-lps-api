@@ -34,6 +34,8 @@ import no.nav.helsearbeidsgiver.refusjon.RefusjonUtfallService
 import no.nav.helsearbeidsgiver.sis.StatusISpeilRepository
 import no.nav.helsearbeidsgiver.soeknad.SoeknadRepository
 import no.nav.helsearbeidsgiver.soeknad.SoeknadService
+import no.nav.helsearbeidsgiver.sykmelding.ArbeidsgiverSykmeldingKafka
+import no.nav.helsearbeidsgiver.sykmelding.SendSykmeldingAivenKafkaMessage
 import no.nav.helsearbeidsgiver.sykmelding.SykmeldingRepository
 import no.nav.helsearbeidsgiver.sykmelding.SykmeldingService
 import no.nav.helsearbeidsgiver.testcontainer.WithPostgresContainer
@@ -54,6 +56,11 @@ import no.nav.helsearbeidsgiver.utils.TestData.SYKEPENGESOEKNAD
 import no.nav.helsearbeidsgiver.utils.TestData.SYKMELDING_MOTTATT
 import no.nav.helsearbeidsgiver.utils.TestData.TRENGER_FORESPOERSEL
 import no.nav.helsearbeidsgiver.utils.buildJournalfoertInntektsmelding
+import no.nav.helsearbeidsgiver.utils.json.fromJson
+import no.nav.helsearbeidsgiver.utils.json.toJson
+import no.nav.helsearbeidsgiver.utils.test.date.april
+import no.nav.helsearbeidsgiver.utils.test.date.mars
+import no.nav.helsearbeidsgiver.utils.test.date.september
 import no.nav.helsearbeidsgiver.utils.test.json.removeJsonWhitespace
 import no.nav.helsearbeidsgiver.utils.test.wrapper.genererGyldig
 import no.nav.helsearbeidsgiver.utils.wrapper.Fnr
@@ -164,6 +171,67 @@ class MeldingTolkerTest {
             service.sykmeldingService.lagreSykmelding(any(), any(), any())
 
             service.dokumentkoblingService.produserSykmeldingKobling(any(), any(), any())
+        }
+    }
+
+    @Test
+    fun `sykmeldingTolker sorterer sykmeldingsperioder`() {
+        val sorterteSykmeldingsperioder =
+            listOf(
+                26.mars to 8.april,
+                9.april to 21.april,
+                22.april to 28.april,
+            )
+        val meldingMedUsorterteSykmeldingsperioder =
+            SYKMELDING_MOTTATT
+                .fromJson(SendSykmeldingAivenKafkaMessage.serializer())
+                .let { message ->
+                    message.copy(
+                        sykmelding =
+                            message.sykmelding.copy(
+                                sykmeldingsperioder =
+                                    sorterteSykmeldingsperioder
+                                        .reversed()
+                                        .map { (fom, tom) ->
+                                            ArbeidsgiverSykmeldingKafka.SykmeldingsperiodeAGDTO(
+                                                fom = fom,
+                                                tom = tom,
+                                                type =
+                                                    ArbeidsgiverSykmeldingKafka.SykmeldingsperiodeAGDTO.PeriodetypeDTO.AKTIVITET_IKKE_MULIG,
+                                                reisetilskudd = false,
+                                            )
+                                        },
+                            ),
+                    )
+                }.toJson(SendSykmeldingAivenKafkaMessage.serializer())
+                .toString()
+
+        coEvery { service.pdlService.hentFullPerson(any(), any()) } returns
+            FullPerson(
+                navn = PersonNavn(fornavn = "Testfrans", mellomnavn = null, etternavn = "Testesen"),
+                foedselsdato = 14.september(1981),
+            )
+        every { service.sykmeldingService.lagreSykmelding(any(), any(), any()) } returns true
+        every { service.dokumentkoblingService.produserSykmeldingKobling(any(), any(), any()) } just Runs
+
+        tolkere.sykmeldingTolker.lesMelding(meldingMedUsorterteSykmeldingsperioder)
+
+        verifySequence {
+            service.sykmeldingService.lagreSykmelding(
+                match { message ->
+                    message.sykmelding.sykmeldingsperioder.map { it.fom to it.tom } == sorterteSykmeldingsperioder
+                },
+                any(),
+                any(),
+            )
+
+            service.dokumentkoblingService.produserSykmeldingKobling(
+                any(),
+                match { message ->
+                    message.sykmelding.sykmeldingsperioder.map { it.fom to it.tom } == sorterteSykmeldingsperioder
+                },
+                any(),
+            )
         }
     }
 

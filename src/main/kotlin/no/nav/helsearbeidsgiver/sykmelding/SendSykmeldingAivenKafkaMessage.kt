@@ -14,7 +14,15 @@ data class SendSykmeldingAivenKafkaMessage(
     val sykmelding: ArbeidsgiverSykmeldingKafka,
     val kafkaMetadata: KafkaMetadataDTO,
     val event: SykmeldingStatusKafkaEventDTO,
-)
+) {
+    fun sorterSykmeldingsperioder(): SendSykmeldingAivenKafkaMessage =
+        copy(
+            sykmelding =
+                sykmelding.copy(
+                    sykmeldingsperioder = sykmelding.sykmeldingsperioder.sortedBy { it.fom },
+                ),
+        )
+}
 
 @Serializable
 data class ArbeidsgiverSykmeldingKafka(
